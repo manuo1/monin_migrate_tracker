@@ -1,7 +1,7 @@
 // Page and tab inputs: reference list with search (Tom Select); free entry stays possible.
 // Inputs carry list="reference-pages" or list="reference-tabs"; the datalists in #reference-lists give the values:
 // value = French name (the stored one), data-label = name in the active language (displayed), data-en = English name.
-// Both languages are searched. For staff (data-staff="true"), a value outside the list is highlighted.
+// French interface: both languages are searched; English interface: the English name only (French if none). For staff (data-staff="true"), a value outside the list is highlighted.
 (function () {
   "use strict";
   if (!window.TomSelect) return; // CDN unreachable: the plain input + datalist still work.
@@ -16,7 +16,10 @@
         return {
           value: option.value,
           text: option.dataset.label || option.value,
-          search: option.value + " " + (option.dataset.en || ""),
+          // English interface with an English name: only that name is searched (not the French one).
+          search: option.dataset.en && option.dataset.label === option.dataset.en
+            ? option.dataset.en
+            : option.value + " " + (option.dataset.en || ""),
         };
       }
     );
