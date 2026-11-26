@@ -615,8 +615,8 @@ msgstr "Add the selected pages/tabs to the reference list"
 msgid "Reference list: %(pages)s page(s) and %(tabs)s tab(s) added."
 msgstr "Reference list: %(pages)s page(s) and %(tabs)s tab(s) added."
 
-msgid "CSV file (one value per line, first column)"
-msgstr "CSV file (one value per line, first column)"
+msgid "CSV file (first column: name, second column: English name, optional)"
+msgstr "CSV file (first column: name, second column: English name, optional)"
 
 msgid "This file is an Excel workbook (.xlsx): export it as CSV, then import it again."
 msgstr "This file is an Excel workbook (.xlsx): export it as CSV, then import it again."
@@ -629,6 +629,10 @@ msgid "%(added)s value(s) added (%(existing)s already present)."
 msgstr "%(added)s value(s) added (%(existing)s already present)."
 
 #, python-format
+msgid "%(count)s English name(s) updated."
+msgstr "%(count)s English name(s) updated."
+
+#, python-format
 msgid "%(count)s value(s) ignored: more than %(max)s characters."
 msgstr "%(count)s value(s) ignored: more than %(max)s characters."
 
@@ -639,8 +643,8 @@ msgstr "Import %(name)s"
 msgid "Import a CSV"
 msgstr "Import a CSV"
 
-msgid "One value per line (first column). Duplicates and values already present are ignored."
-msgstr "One value per line (first column). Duplicates and values already present are ignored."
+msgid "One value per line: its name (first column), then its English name (second column, optional). Duplicates are ignored; for a value already present, the English name is filled in."
+msgstr "One value per line: its name (first column), then its English name (second column, optional). Duplicates are ignored; for a value already present, the English name is filled in."
 
 msgid "Import"
 msgstr "Import"
@@ -694,6 +698,12 @@ msgstr "pages"
 
 msgid "tabs"
 msgstr "tabs"
+
+msgid "French name"
+msgstr "French name"
+
+msgid "English name"
+msgstr "English name"
 
 #, python-format
 msgid "No ref. (#%(pk)s)"

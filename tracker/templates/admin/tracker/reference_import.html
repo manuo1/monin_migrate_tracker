@@ -4,7 +4,7 @@
 <form method="post" enctype="multipart/form-data">
   {% csrf_token %}
   {{ form.as_p }}
-  <p>{% translate "One value per line (first column). Duplicates and values already present are ignored." %}</p>
+  <p>{% translate "One value per line: its name (first column), then its English name (second column, optional). Duplicates are ignored; for a value already present, the English name is filled in." %}</p>
   <input type="submit" value="{% translate 'Import' %}" class="default">
 </form>
 {% endblock %}

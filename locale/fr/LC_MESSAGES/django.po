@@ -615,8 +615,8 @@ msgstr "Ajouter les pages/onglets sélectionnés au référentiel"
 msgid "Reference list: %(pages)s page(s) and %(tabs)s tab(s) added."
 msgstr "Référentiel : %(pages)s page(s) et %(tabs)s onglet(s) ajouté(s)."
 
-msgid "CSV file (one value per line, first column)"
-msgstr "Fichier CSV (une valeur par ligne, première colonne)"
+msgid "CSV file (first column: name, second column: English name, optional)"
+msgstr "Fichier CSV (première colonne : nom, deuxième colonne : nom anglais, facultative)"
 
 msgid "This file is an Excel workbook (.xlsx): export it as CSV, then import it again."
 msgstr "Ce fichier est un classeur Excel (.xlsx) : exportez-le en CSV, puis réimportez-le."
@@ -629,6 +629,10 @@ msgid "%(added)s value(s) added (%(existing)s already present)."
 msgstr "%(added)s valeur(s) ajoutée(s) (%(existing)s déjà présente(s))."
 
 #, python-format
+msgid "%(count)s English name(s) updated."
+msgstr "%(count)s nom(s) anglais mis à jour."
+
+#, python-format
 msgid "%(count)s value(s) ignored: more than %(max)s characters."
 msgstr "%(count)s valeur(s) ignorée(s) : plus de %(max)s caractères."
 
@@ -639,8 +643,8 @@ msgstr "Importer des %(name)s"
 msgid "Import a CSV"
 msgstr "Importer un CSV"
 
-msgid "One value per line (first column). Duplicates and values already present are ignored."
-msgstr "Une valeur par ligne (première colonne). Les doublons et valeurs déjà présentes sont ignorés."
+msgid "One value per line: its name (first column), then its English name (second column, optional). Duplicates are ignored; for a value already present, the English name is filled in."
+msgstr "Une valeur par ligne : son nom (première colonne), puis son nom anglais (deuxième colonne, facultative). Les doublons sont ignorés ; pour une valeur déjà présente, le nom anglais est complété."
 
 msgid "Import"
 msgstr "Importer"
@@ -694,6 +698,12 @@ msgstr "pages"
 
 msgid "tabs"
 msgstr "onglets"
+
+msgid "French name"
+msgstr "Nom français"
+
+msgid "English name"
+msgstr "Nom anglais"
 
 #, python-format
 msgid "No ref. (#%(pk)s)"

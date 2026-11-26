@@ -1,7 +1,7 @@
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
-from django.utils.translation import gettext
+from django.utils.translation import get_language, gettext
 from django.utils.translation import gettext_lazy as _
 
 from .choices import ClosureReason, FeedbackType
@@ -14,32 +14,45 @@ from .statuses import (
 )
 
 
-class Page(models.Model):
-    """Reference list entry: a page of the migrated application. A suggestion only, free text stays allowed."""
+class ReferenceName(models.Model):
+    """Reference list entry, a suggestion only (free text stays allowed in the tickets).
 
-    name = models.CharField(max_length=200, unique=True)
+    `name` is the French name: it is the canonical value, the one stored in the tickets. `name_en` is optional and only
+    changes what is displayed (and searched) when the interface is in English.
+    """
+
+    name = models.CharField(_("French name"), max_length=200, unique=True)
+    name_en = models.CharField(_("English name"), max_length=200, blank=True)
 
     class Meta:
+        abstract = True
         ordering = ["name"]
+
+    def __str__(self):
+        return self.name
+
+    @property
+    def label(self):
+        """Name in the active language (French when there is no English name)."""
+        if self.name_en and (get_language() or "").startswith("en"):
+            return self.name_en
+        return self.name
+
+
+class Page(ReferenceName):
+    """A page of the migrated application."""
+
+    class Meta(ReferenceName.Meta):
         verbose_name = _("page")
         verbose_name_plural = _("pages")
 
-    def __str__(self):
-        return self.name
 
+class Tab(ReferenceName):
+    """A tab of a page of the migrated application."""
 
-class Tab(models.Model):
-    """Reference list entry: a tab of a page of the migrated application. A suggestion only."""
-
-    name = models.CharField(max_length=200, unique=True)
-
-    class Meta:
-        ordering = ["name"]
+    class Meta(ReferenceName.Meta):
         verbose_name = _("tab")
         verbose_name_plural = _("tabs")
-
-    def __str__(self):
-        return self.name
 
 
 class VendorTicket(models.Model):

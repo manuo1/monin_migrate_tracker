@@ -107,7 +107,7 @@ class FeedbackAdmin(ReferenceMixin, admin.ModelAdmin):
 
 
 class CsvImportForm(forms.Form):
-    file = forms.FileField(label=gettext_lazy("CSV file (one value per line, first column)"))
+    file = forms.FileField(label=gettext_lazy("CSV file (first column: name, second column: English name, optional)"))
 
 
 class CsvFormatError(ValueError):
@@ -127,18 +127,25 @@ def decode_csv(raw):
     raise CsvFormatError(gettext("Unrecognised encoding: save the file as UTF-8 CSV, then import it again."))
 
 
-def read_csv_names(raw):
-    """First column of every non-empty line, stripped, without duplicates. utf-8 (BOM allowed), cp1252 or utf-16."""
+def read_csv_pairs(raw):
+    """(name, English name) of every non-empty line, stripped, without duplicated names (the first line wins).
+
+    The name is the first column, the English name the optional second one. utf-8 (BOM allowed), cp1252 or utf-16.
+    """
     text = decode_csv(raw)
     delimiter = ";" if ";" in text else ("\t" if "\t" in text else ",")
-    rows = csv.reader(io.StringIO(text), delimiter=delimiter)
-    return list(dict.fromkeys(row[0].strip() for row in rows if row and row[0].strip()))
+    pairs = {}
+    for row in csv.reader(io.StringIO(text), delimiter=delimiter):
+        if row and row[0].strip():
+            pairs.setdefault(row[0].strip(), row[1].strip() if len(row) > 1 else "")
+    return list(pairs.items())
 
 
 class ReferenceAdmin(admin.ModelAdmin):
     """The only place where the reference lists are edited: suggested on input, out-of-list values flagged to staff."""
 
-    search_fields = ("name",)
+    list_display = ("name", "name_en")
+    search_fields = ("name", "name_en")
     change_list_template = "admin/tracker/reference_change_list.html"
 
     def get_urls(self):
@@ -151,19 +158,28 @@ class ReferenceAdmin(admin.ModelAdmin):
         form = CsvImportForm(request.POST or None, request.FILES or None)
         if request.method == "POST" and form.is_valid():
             try:
-                names = read_csv_names(form.cleaned_data["file"].read())
+                pairs = read_csv_pairs(form.cleaned_data["file"].read())
             except CsvFormatError as error:
                 form.add_error("file", str(error))
             else:
-                valid = [n for n in names if len(n) <= NAME_MAX_LENGTH]
-                added = sum(self.model.objects.get_or_create(name=n)[1] for n in valid)
+                valid = [(n, e) for n, e in pairs if len(n) <= NAME_MAX_LENGTH and len(e) <= NAME_MAX_LENGTH]
+                added = updated = 0
+                for name, name_en in valid:
+                    item, created = self.model.objects.get_or_create(name=name, defaults={"name_en": name_en})
+                    added += created
+                    if not created and name_en and item.name_en != name_en:
+                        item.name_en = name_en
+                        item.save(update_fields=["name_en"])
+                        updated += 1
                 message = gettext("%(added)s value(s) added (%(existing)s already present).") % {
                     "added": added,
                     "existing": len(valid) - added,
                 }
-                if len(valid) < len(names):
+                if updated:
+                    message += " " + gettext("%(count)s English name(s) updated.") % {"count": updated}
+                if len(valid) < len(pairs):
                     message += " " + gettext("%(count)s value(s) ignored: more than %(max)s characters.") % {
-                        "count": len(names) - len(valid),
+                        "count": len(pairs) - len(valid),
                         "max": NAME_MAX_LENGTH,
                     }
                 self.message_user(request, message, messages.SUCCESS)
