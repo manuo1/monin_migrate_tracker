@@ -1,5 +1,5 @@
 {% extends "tracker/base.html" %}
-{% load i18n %}
+{% load i18n reference %}
 {% block title %}{% blocktranslate with label=ticket.label %}Aptean ticket {{ label }}{% endblocktranslate %}{% endblock %}
 {% block content %}
 <a href="{{ back_url }}" class="btn btn-sm btn-outline-secondary mb-3">{% translate "← Back to the Aptean tickets list" %}</a>
@@ -7,7 +7,7 @@
 
 <div class="d-flex justify-content-between align-items-start mb-3">
   <div>
-    <h1 class="h4 m-0">{{ ticket.label }} · {% if ticket.page %}{{ ticket.page }}{% else %}<span class="text-muted">{% translate "page not set" %}</span>{% endif %}{% if ticket.tab %} &rsaquo; {{ ticket.tab }}{% endif %}</h1>
+    <h1 class="h4 m-0">{{ ticket.label }} · {% if ticket.page %}{% page_label ticket.page %}{% else %}<span class="text-muted">{% translate "page not set" %}</span>{% endif %}{% if ticket.tab %} &rsaquo; {% tab_label ticket.tab %}{% endif %}</h1>
     {% if ticket.title %}<div class="fw-semibold mt-1">{{ ticket.title }}</div>{% endif %}
     <div class="text-muted small">{% translate "Aptean ticket" %}{% if ticket.created_on %}{% blocktranslate with date=ticket.created_on|date:"d/m/Y" %}, created on {{ date }}{% endblocktranslate %}{% endif %}</div>
   </div>
@@ -42,7 +42,7 @@
         <li class="mb-2">
           <a href="{% url 'feedback_detail' f.pk %}">#{{ f.pk }}</a>
           <span class="badge text-bg-{{ f.status_info.color }}">{{ f.status_info.label }}</span>
-          <div class="text-muted">{{ f.get_type_display }} · {{ f.page }}{% if f.tab %} &rsaquo; {{ f.tab }}{% endif %}</div>
+          <div class="text-muted">{{ f.get_type_display }} · {% page_label f.page %}{% if f.tab %} &rsaquo; {% tab_label f.tab %}{% endif %}</div>
           <div class="text-muted">{{ f.description|truncatechars:80 }}</div>
         </li>
       {% endfor %}

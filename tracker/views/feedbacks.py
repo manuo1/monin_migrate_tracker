@@ -10,7 +10,8 @@ from django.views.decorators.http import require_POST
 from .. import rules, services
 from ..choices import FeedbackType
 from ..forms import CommentForm, FeedbackForm, FeedbackStaffForm, TriageForm
-from ..models import Feedback
+from ..models import Feedback, Page, Tab
+from ..references import names_matching_english
 from ..statuses import FEEDBACK_STATUS_BY_CODE, FEEDBACK_STATUSES
 from ..timeline import build_timeline
 from .common import can_add_attachments, distinct_page_and_tab_values, staff_required
@@ -68,12 +69,18 @@ def feedback_list(request):
     tab = request.GET.get("tab", "")
     if tab:
         feedbacks = feedbacks.filter(tab=tab)
-    pages, tabs = distinct_page_and_tab_values(Feedback, page)
+    pages, tabs = distinct_page_and_tab_values(request, Feedback, page)
 
     q = request.GET.get("q", "").strip()
     if q:
+        # The stored values are French names: the English names are searched through the reference lists.
         feedbacks = feedbacks.filter(
-            Q(page__icontains=q) | Q(tab__icontains=q) | Q(article_id__icontains=q) | Q(description__icontains=q)
+            Q(page__icontains=q)
+            | Q(page__in=names_matching_english(request, Page, q))
+            | Q(tab__icontains=q)
+            | Q(tab__in=names_matching_english(request, Tab, q))
+            | Q(article_id__icontains=q)
+            | Q(description__icontains=q)
         )
 
     sort = request.GET.get("sort", "date")

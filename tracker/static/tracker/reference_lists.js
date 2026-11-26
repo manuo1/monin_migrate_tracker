@@ -1,6 +1,7 @@
 // Page and tab inputs: reference list with search (Tom Select); free entry stays possible.
-// Inputs carry list="reference-pages" or list="reference-tabs"; the datalists in #reference-lists give the values.
-// For staff (data-staff="true"), a value outside the list is highlighted.
+// Inputs carry list="reference-pages" or list="reference-tabs"; the datalists in #reference-lists give the values:
+// value = French name (the stored one), data-label = name in the active language (displayed), data-en = English name.
+// Both languages are searched. For staff (data-staff="true"), a value outside the list is highlighted.
 (function () {
   "use strict";
   if (!window.TomSelect) return; // CDN unreachable: the plain input + datalist still work.
@@ -9,15 +10,23 @@
   var staff = container !== null && container.dataset.staff === "true";
 
   document.querySelectorAll("input[list='reference-pages'], input[list='reference-tabs']").forEach(function (input) {
-    var values = Array.prototype.map.call(
+    var entries = Array.prototype.map.call(
       document.querySelectorAll("#" + input.getAttribute("list") + " option"),
-      function (option) { return option.value; }
+      function (option) {
+        return {
+          value: option.value,
+          text: option.dataset.label || option.value,
+          search: option.value + " " + (option.dataset.en || ""),
+        };
+      }
     );
+    var values = entries.map(function (entry) { return entry.value; });
     var current = input.value.trim();
     // The stored value stays displayed even when it is not in the reference list.
-    var options = current && values.indexOf(current) === -1 ? [current].concat(values) : values;
+    var options = current && values.indexOf(current) === -1 ? [{ value: current, text: current, search: current }].concat(entries) : entries;
     var select = new TomSelect(input, {
-      options: options.map(function (v) { return { value: v, text: v }; }),
+      options: options,
+      searchField: ["text", "search"],
       items: current ? [current] : [],
       delimiter: "\u001f", // page names may contain commas
       maxItems: 1,

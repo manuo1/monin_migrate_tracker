@@ -1,5 +1,5 @@
 {% extends "tracker/base.html" %}
-{% load static i18n %}
+{% load static i18n reference %}
 {% block title %}{% blocktranslate with pk=feedback.pk %}Associate Aptean tickets to ticket #{{ pk }}{% endblocktranslate %}{% endblock %}
 {% block content %}
 <a href="{% url 'feedback_detail' feedback.pk %}" class="btn btn-sm btn-outline-secondary mb-3">{% blocktranslate with pk=feedback.pk %}← Back to Monin ticket #{{ pk }}{% endblocktranslate %}</a>
@@ -9,7 +9,7 @@
 <div class="card mb-3"><div class="card-body small">
   <div>
     <strong>{% translate "Monin ticket" %} <a href="{% url 'feedback_detail' feedback.pk %}">#{{ feedback.pk }}</a></strong>
-    · {{ feedback.get_type_display }} · {{ feedback.page }}{% if feedback.tab %} &rsaquo; {{ feedback.tab }}{% endif %}
+    · {{ feedback.get_type_display }} · {% page_label feedback.page %}{% if feedback.tab %} &rsaquo; {% tab_label feedback.tab %}{% endif %}
     {% if feedback.article_id %}· {{ feedback.article_id }}{% endif %}
     <span class="badge text-bg-{{ feedback.status_info.color }}">{{ feedback.status_info.label }}</span>
   </div>

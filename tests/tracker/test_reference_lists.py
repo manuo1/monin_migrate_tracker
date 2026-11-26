@@ -1,4 +1,5 @@
 import pytest
+from django.conf import settings
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
@@ -31,11 +32,25 @@ def test_forms_offer_the_reference_lists_on_page_and_tab_inputs(client, page):
 
     content = client.get(_urls()[page]).content.decode()
 
-    assert '<datalist id="reference-pages"><option value="Articles"></datalist>' in content
-    assert '<datalist id="reference-tabs"><option value="Adresses"></datalist>' in content
+    page_option = '<option value="Articles" data-label="Articles" data-en="">'
+    tab_option = '<option value="Adresses" data-label="Adresses" data-en="">'
+    assert f'<datalist id="reference-pages">{page_option}</datalist>' in content
+    assert f'<datalist id="reference-tabs">{tab_option}</datalist>' in content
     assert 'list="reference-pages"' in content
     assert 'list="reference-tabs"' in content
     assert SCRIPT in content
+
+
+def test_datalists_carry_the_displayed_and_the_english_names(client):
+    Page.objects.create(name="Articles", name_en="Items")
+    client.force_login(UserFactory())
+
+    french = client.get(reverse("feedback_create")).content.decode()
+    client.cookies[settings.LANGUAGE_COOKIE_NAME] = "en"
+    english = client.get(reverse("feedback_create")).content.decode()
+
+    assert '<option value="Articles" data-label="Articles" data-en="Items">' in french
+    assert '<option value="Articles" data-label="Items" data-en="Items">' in english  # the value stays French
 
 
 def test_reference_values_are_escaped(client):
@@ -53,8 +68,8 @@ def test_context_processor_exposes_both_lists_sorted_by_name(client):
 
     response = client.get(reverse("feedback_create"))
 
-    assert list(response.context["ref_pages"]) == ["Articles", "Clients"]
-    assert list(response.context["ref_tabs"]) == ["Adresses"]
+    assert [p.name for p in response.context["ref_pages"]] == ["Articles", "Clients"]
+    assert [t.name for t in response.context["ref_tabs"]] == ["Adresses"]
 
 
 def test_staff_flag_drives_the_out_of_list_highlight(client):
@@ -65,9 +80,15 @@ def test_staff_flag_drives_the_out_of_list_highlight(client):
     assert 'data-staff="true"' in client.get(reverse("feedback_create")).content.decode()
 
 
-def test_pages_without_the_inputs_do_not_query_the_lists(client):
-    # Lazy lists: the feedback list page never renders them, so no query is made for them.
+def test_each_list_is_loaded_once_per_request(client):
+    # Lists and labels share one query per list, whatever the number of rows displayed.
+    Page.objects.create(name="Articles")
+    Tab.objects.create(name="Adresses")
+    for _ in range(3):
+        FeedbackFactory(page="Articles", tab="Adresses")
     client.force_login(UserFactory())
-    with CaptureQueriesContext(connection) as queries:
-        client.get(reverse("feedback_list"))
-    assert not [q for q in queries if "tracker_page" in q["sql"] or "tracker_tab" in q["sql"]]
+    for name in ("feedback_list", "feedback_create"):
+        with CaptureQueriesContext(connection) as queries:
+            client.get(reverse(name))
+        assert len([q for q in queries if "tracker_page" in q["sql"]]) == 1
+        assert len([q for q in queries if "tracker_tab" in q["sql"]]) == 1

@@ -1,5 +1,5 @@
 {% extends "tracker/base.html" %}
-{% load static i18n %}
+{% load static i18n reference %}
 {% block content %}
 {% translate "No status" as no_status %}
 <style>
@@ -36,13 +36,13 @@
   <div class="col-auto">
     <select name="page" class="form-select" data-autosubmit data-reset-field="tab">
       <option value="">{% translate "All pages" %}</option>
-      {% for p in pages %}<option value="{{ p }}" {% if filters.page == p %}selected{% endif %}>{{ p }}</option>{% endfor %}
+      {% for p in pages %}<option value="{{ p }}" {% if filters.page == p %}selected{% endif %}>{% page_label p %}</option>{% endfor %}
     </select>
   </div>
   <div class="col-auto">
     <select name="tab" class="form-select" data-autosubmit>
       <option value="">{% translate "All tabs" %}</option>
-      {% for t in tabs %}<option value="{{ t }}" {% if filters.tab == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+      {% for t in tabs %}<option value="{{ t }}" {% if filters.tab == t %}selected{% endif %}>{% tab_label t %}</option>{% endfor %}
     </select>
   </div>
   <div class="col-auto"><input name="q" value="{{ filters.q }}" class="form-control" placeholder="{% translate 'Page, article, text... (3 chars min.)' %}" autocomplete="off"></div>
@@ -68,8 +68,8 @@
     <tr>
       <td><a href="{% url 'feedback_detail' f.pk %}">#{{ f.pk }}</a></td>
       <td>{{ f.get_type_display }}</td>
-      <td style="min-width: 180px">{{ f.page }}</td>
-      <td>{{ f.tab }}</td>
+      <td style="min-width: 180px">{% page_label f.page %}</td>
+      <td>{% tab_label f.tab %}</td>
       <td style="min-width: 200px"><div class="desc-clamp" style="max-width: 320px" title="{% translate 'Click to expand / collapse' %}">{{ f.description }}</div></td>
       <td>{{ f.author.username }}</td>
       <td><span class="badge text-bg-{{ f.status_info.color }}">{{ f.status_info.label }}</span></td>

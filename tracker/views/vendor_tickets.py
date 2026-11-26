@@ -9,7 +9,8 @@ from django.utils.translation import gettext as _
 
 from .. import services
 from ..forms import VendorTicketForm
-from ..models import Feedback, VendorTicket
+from ..models import Feedback, Page, Tab, VendorTicket
+from ..references import names_matching_english
 from ..statuses import FEEDBACK_STATUS_BY_CODE, VENDOR_IN_PROGRESS, VENDOR_STATUS_BY_CODE, VENDOR_STATUSES
 from .common import distinct_page_and_tab_values, staff_required
 
@@ -56,16 +57,19 @@ def filtered_vendor_tickets(request):
     tab = request.GET.get("tab", "")
     if tab:
         tickets = tickets.filter(tab=tab)
-    pages, tabs = distinct_page_and_tab_values(VendorTicket, page)
+    pages, tabs = distinct_page_and_tab_values(request, VendorTicket, page)
 
     q = request.GET.get("q", "").strip()
     if q:
+        # The stored values are French names: the English names are searched through the reference lists.
         tickets = tickets.filter(
             Q(ref__icontains=q)
             | Q(title__icontains=q)
             | Q(description__icontains=q)
             | Q(page__icontains=q)
+            | Q(page__in=names_matching_english(request, Page, q))
             | Q(tab__icontains=q)
+            | Q(tab__in=names_matching_english(request, Tab, q))
         )
 
     sort = request.GET.get("sort", "date")

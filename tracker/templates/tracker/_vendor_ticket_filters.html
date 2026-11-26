@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n reference %}
 <form method="get" data-list-filters class="row g-2 mb-3">
   <input type="hidden" name="sort" value="{{ sort }}">
   <input type="hidden" name="order" value="{{ order }}">
@@ -19,13 +19,13 @@
   <div class="col-auto">
     <select name="page" data-autosubmit data-reset-field="tab" class="form-select">
       <option value="">{% translate "All pages" %}</option>
-      {% for p in pages %}<option value="{{ p }}" {% if filters.page == p %}selected{% endif %}>{{ p }}</option>{% endfor %}
+      {% for p in pages %}<option value="{{ p }}" {% if filters.page == p %}selected{% endif %}>{% page_label p %}</option>{% endfor %}
     </select>
   </div>
   <div class="col-auto">
     <select name="tab" data-autosubmit class="form-select">
       <option value="">{% translate "All tabs" %}</option>
-      {% for t in tabs %}<option value="{{ t }}" {% if filters.tab == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+      {% for t in tabs %}<option value="{{ t }}" {% if filters.tab == t %}selected{% endif %}>{% tab_label t %}</option>{% endfor %}
     </select>
   </div>
   <div class="col-auto"><input name="q" value="{{ filters.q }}" class="form-control" placeholder="{% translate 'Reference, page, text... (3 chars min.)' %}" autocomplete="off"></div>

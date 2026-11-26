@@ -3,7 +3,8 @@ from django.conf import settings
 from django.utils.translation import gettext_lazy as _
 
 from .choices import ClosureReason, FeedbackType
-from .models import Comment, Feedback, VendorTicket
+from .models import Comment, Feedback, Page, Tab, VendorTicket
+from .references import french_name
 from .statuses import FEEDBACK_STATUS_CHOICES
 
 # Enables the browser spell checker (French) on free-text fields.
@@ -44,7 +45,17 @@ def _normalize(text):
     return text.replace("\r\n", "\n").strip()
 
 
-class FeedbackForm(forms.ModelForm):
+class FrenchReferenceNames:
+    """A page or tab typed with its English name is stored with the French (canonical) name of the reference list."""
+
+    def clean_page(self):
+        return french_name(Page, self.cleaned_data["page"])
+
+    def clean_tab(self):
+        return french_name(Tab, self.cleaned_data["tab"])
+
+
+class FeedbackForm(FrenchReferenceNames, forms.ModelForm):
     """Creation of a feedback. A feedback with the same page, tab and description is refused."""
 
     files = MultipleFileField(required=False, label=_("Screenshots / videos / documents"))
@@ -94,7 +105,7 @@ class FeedbackForm(forms.ModelForm):
         return cleaned
 
 
-class FeedbackStaffForm(forms.ModelForm):
+class FeedbackStaffForm(FrenchReferenceNames, forms.ModelForm):
     """Manual edit of a feedback by staff (each change is traced). The description is the user's: read-only."""
 
     class Meta:
@@ -142,7 +153,7 @@ class TriageForm(forms.Form):
     state = forms.CharField(widget=forms.HiddenInput)
 
 
-class VendorTicketForm(forms.ModelForm):
+class VendorTicketForm(FrenchReferenceNames, forms.ModelForm):
     """Manual edit of a vendor ticket by staff (each change is traced).
 
     The link is always derived from the Jira reference when there is one; without a reference it is kept as typed.

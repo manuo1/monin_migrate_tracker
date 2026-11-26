@@ -1,5 +1,5 @@
 {% extends "tracker/base.html" %}
-{% load static i18n %}
+{% load static i18n reference %}
 {% block title %}{% translate "New ticket" %}{% endblock %}
 {% block content %}
 <h1 class="h4 mb-3">{% translate "New ticket" %}</h1>
@@ -74,7 +74,7 @@
             <div>
               <a href="{% url 'feedback_detail' f.pk %}">#{{ f.pk }}</a>
               <span class="badge text-bg-{{ f.status_info.color }}">{{ f.status_info.label }}</span>
-              <div class="text-muted">{{ f.get_type_display }} · {{ f.page }}{% if f.tab %} &rsaquo; {{ f.tab }}{% endif %}</div>
+              <div class="text-muted">{{ f.get_type_display }} · {% page_label f.page %}{% if f.tab %} &rsaquo; {% tab_label f.tab %}{% endif %}</div>
               <div class="text-muted">{{ f.description|truncatechars:60 }}</div>
             </div>
             <a class="btn btn-sm btn-outline-secondary text-nowrap" href="{% url 'feedback_create' %}?copy={{ f.pk }}">{% translate "Copy" %}</a>
