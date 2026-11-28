@@ -295,4 +295,4 @@ def test_comment_form_is_above_the_history(client):
 
     content = client.get(reverse("feedback_detail", args=[feedback.pk])).content.decode()
 
-    assert content.index(reverse("add_comment", args=[feedback.pk])) < content.index("list-group-flush")
+    assert content.index(reverse("add_comment", args=[feedback.pk])) < content.index('<h2 class="h6">')

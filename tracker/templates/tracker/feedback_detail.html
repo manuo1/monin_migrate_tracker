@@ -146,19 +146,14 @@
   <button class="btn btn-primary mt-2 align-self-start">{% translate "Comment" %}</button>
 </form>
 
-<div class="card mb-3">
-  <div class="card-header">{% translate "History" %}</div>
-  <ul class="list-group list-group-flush">
-    {% for item in timeline %}
-    <li class="list-group-item{% if item.is_comment %} bg-body-tertiary{% endif %}">
-      <div class="small text-muted">{{ item.date|date:"d/m/Y H:i" }} · {{ item.author.username }}</div>
-      <div style="white-space: pre-line">{{ item.text }}</div>
-    </li>
-    {% empty %}
-    <li class="list-group-item text-muted">{% translate "No events." %}</li>
-    {% endfor %}
-  </ul>
-</div>
+<h2 class="h6">{% translate "History" %}</h2>
+{% for item in timeline %}
+  <div class="small text-muted border-start border-2{% if item.is_comment %} border-primary{% endif %} ps-2 mb-2">
+    {{ item.date|date:"d/m/Y H:i" }} · {{ item.author.username }} · <span class="text-body"{% if item.is_comment %} style="white-space: pre-line"{% endif %}>{{ item.text }}</span>
+  </div>
+{% empty %}
+  <p class="text-muted">{% translate "No events." %}</p>
+{% endfor %}
 
 {% if attachments %}
 <div id="attachment-viewer" style="display:none; position:fixed; inset:0; z-index:2000; background:rgba(0,0,0,.88)">
