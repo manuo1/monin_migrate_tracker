@@ -708,3 +708,6 @@ msgstr "English name"
 #, python-format
 msgid "No ref. (#%(pk)s)"
 msgstr "No ref. (#%(pk)s)"
+
+msgid "Unlink (applied on save)"
+msgstr "Unlink (applied on save)"

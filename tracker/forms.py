@@ -130,7 +130,7 @@ class TriageForm(forms.Form):
     status = forms.ChoiceField(
         choices=FEEDBACK_STATUS_CHOICES,
         label=_("Status"),
-        widget=forms.Select(attrs={"class": "form-select form-select-sm"}),
+        widget=forms.RadioSelect,
     )
     vendor_tickets = forms.ModelMultipleChoiceField(
         queryset=VendorTicket.objects.all(),
@@ -142,7 +142,7 @@ class TriageForm(forms.Form):
         choices=[("", "---")] + ClosureReason.choices,
         required=False,
         label=_("Closure reason"),
-        widget=forms.Select(attrs={"class": "form-select form-select-sm"}),
+        widget=forms.RadioSelect,
     )
     explanation = forms.CharField(
         required=False,

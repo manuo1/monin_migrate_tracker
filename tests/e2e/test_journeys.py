@@ -26,26 +26,26 @@ def test_user_logs_in_and_creates_a_feedback(page, live_server, user, login, fil
 
 
 def test_staff_triages_a_feedback_then_closes_it(page, live_server, staff, login):
-    feedback = FeedbackFactory()
     ticket = VendorTicketFactory()
+    feedback = FeedbackFactory(status=SENT_TO_VENDOR)
+    feedback.vendor_tickets.add(ticket)
     login(page, staff)
     page.goto(f"{live_server.url}/feedbacks/{feedback.pk}/")
     triage = page.locator("form[action$='/triage/']")
 
-    # Linking a vendor ticket to a new feedback transmits it (rule T1).
-    triage.locator("#id_vendor_tickets").select_option(str(ticket.pk))
-    triage.locator("#id_explanation").fill("Pris en compte par l'éditeur")
+    # Each linked ticket has a cross: removing it and saving unlinks the ticket.
+    triage.locator(f"[data-linked-ticket]:has(input[value='{ticket.pk}']) [data-unlink]").click()
+    triage.locator("#id_explanation").fill("Ticket éditeur dissocié")
     triage.get_by_role("button", name="Enregistrer").click()
 
-    expect(page.get_by_text("Pris en compte par l'éditeur").first).to_be_visible()
+    expect(page.get_by_text("Ticket éditeur dissocié").first).to_be_visible()
     feedback.refresh_from_db()
-    assert feedback.status == SENT_TO_VENDOR
-    assert list(feedback.vendor_tickets.all()) == [ticket]
+    assert not feedback.vendor_tickets.exists()
     assert feedback.comments.get().author == staff
 
     # Closing with a reason.
-    triage.locator("#id_status").select_option(CLOSED)
-    triage.locator("#id_closure_reason").select_option("fixed")
+    triage.locator(f"input[name='status'][value='{CLOSED}'] + label").click()
+    triage.locator("input[name='closure_reason'][value='fixed'] + label").click()
     triage.locator("#id_explanation").fill("Corrigé dans la nouvelle version")
     triage.get_by_role("button", name="Enregistrer").click()
 

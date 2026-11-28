@@ -708,3 +708,6 @@ msgstr "Nom anglais"
 #, python-format
 msgid "No ref. (#%(pk)s)"
 msgstr "Sans réf. (#%(pk)s)"
+
+msgid "Unlink (applied on save)"
+msgstr "Dissocier (appliqué à l'enregistrement)"

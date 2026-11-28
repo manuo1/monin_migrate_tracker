@@ -3,7 +3,7 @@ from django.urls import reverse
 
 from tests.tracker.factories import FeedbackFactory, StaffFactory, UserFactory, VendorTicketFactory
 from tracker import services
-from tracker.statuses import CLOSED, IN_ANALYSIS, NEW, RETEST_USER, SENT_TO_VENDOR
+from tracker.statuses import CLOSED, FEEDBACK_STATUSES, IN_ANALYSIS, NEW, RETEST_USER, SENT_TO_VENDOR
 
 pytestmark = pytest.mark.django_db
 
@@ -196,5 +196,53 @@ def test_triage_form_is_prefilled_with_the_current_state(client):
 
     content = client.get(reverse("feedback_detail", args=[feedback.pk])).content.decode()
 
-    assert f'<option value="{IN_ANALYSIS}" selected>' in content
-    assert f'<option value="{ticket.pk}" selected>' in content
+    assert f'value="{IN_ANALYSIS}" autocomplete="off" checked' in content
+    assert f'name="vendor_tickets" value="{ticket.pk}"' in content
+
+
+def test_triage_lists_only_linked_tickets_and_holds_the_associate_button(client):
+    feedback = FeedbackFactory()
+    linked, other = VendorTicketFactory(), VendorTicketFactory()
+    feedback.vendor_tickets.add(linked)
+    client.force_login(StaffFactory())
+
+    content = client.get(reverse("feedback_detail", args=[feedback.pk])).content.decode()
+
+    triage = content[content.index(_url(feedback)) :]
+    triage = triage[: triage.index("</form>")]
+    assert f'name="vendor_tickets" value="{linked.pk}"' in triage
+    assert f'name="vendor_tickets" value="{other.pk}"' not in triage
+    assert reverse("vendor_ticket_associate", args=[feedback.pk]) in triage
+    assert content.count(reverse("vendor_ticket_associate", args=[feedback.pk])) == 1
+
+
+def test_status_and_closure_reason_are_radio_buttons_with_one_checked(client):
+    feedback = FeedbackFactory(status=CLOSED, closure_reason="rejected")
+    client.force_login(StaffFactory())
+
+    content = client.get(reverse("feedback_detail", args=[feedback.pk])).content.decode()
+
+    assert '<select name="status"' not in content
+    assert '<select name="closure_reason"' not in content
+    assert content.count('name="status" id="id_status_') == len(FEEDBACK_STATUSES)
+    assert f'value="{CLOSED}" autocomplete="off" checked' in content
+    assert 'value="rejected" autocomplete="off" checked' in content
+    assert content.count('autocomplete="off" checked') == 2
+
+
+def test_closure_reason_none_is_checked_when_the_feedback_has_no_reason(client):
+    feedback = FeedbackFactory()
+    client.force_login(StaffFactory())
+
+    content = client.get(reverse("feedback_detail", args=[feedback.pk])).content.decode()
+
+    assert 'name="closure_reason" id="id_closure_reason_0" value="" autocomplete="off" checked' in content
+
+
+def test_comment_form_is_above_the_history(client):
+    feedback = FeedbackFactory()
+    client.force_login(StaffFactory())
+
+    content = client.get(reverse("feedback_detail", args=[feedback.pk])).content.decode()
+
+    assert content.index(reverse("add_comment", args=[feedback.pk])) < content.index("list-group-flush")
