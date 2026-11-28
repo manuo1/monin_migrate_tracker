@@ -14,7 +14,6 @@
     {% include "tracker/_sortable_th.html" with key="status" title=th_status %}
     {% include "tracker/_sortable_th.html" with key="date" title=th_date %}
     {% include "tracker/_sortable_th.html" with key="feedbacks" title=th_feedbacks %}
-    {% if user.is_staff %}<th></th>{% endif %}
   </tr></thead>
   <tbody>
   {% for t in tickets %}
@@ -22,7 +21,7 @@
       {% if selection %}
       <td>{% if t.pk in already %}<span class="badge text-bg-light">{% translate "already associated" %}</span>{% else %}<input type="checkbox" class="form-check-input assoc-cb" name="tickets" value="{{ t.pk }}">{% endif %}</td>
       {% endif %}
-      <td><a href="{% url 'vendor_ticket_detail' t.pk %}">{{ t.label }}</a></td>
+      <td><a href="{% url 'vendor_ticket_detail' t.pk %}">{{ t.label }}</a>{% if user.is_staff and t.link %}<div class="mt-1"><a href="{{ t.link }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary py-0">Jira ↗</a></div>{% endif %}</td>
       <td style="min-width: 180px">{{ t.title }}</td>
       <td style="min-width: 260px">{{ t.description|truncatechars:120 }}</td>
       <td>{% page_label t.page %}</td>
@@ -30,10 +29,9 @@
       <td>{% if t.status_info %}<span class="badge text-bg-{{ t.status_info.color }}">{{ t.status_info.label }}</span>{% endif %}</td>
       <td>{% if t.created_on %}{{ t.created_on|date:"d/m/Y" }}{% endif %}</td>
       <td>{% for f in t.feedbacks.all %}<a href="{% url 'feedback_detail' f.pk %}" class="badge text-bg-{{ f.status_info.color }} text-decoration-none me-1" title="{{ f.status_info.label }}">#{{ f.pk }}</a>{% endfor %}</td>
-      {% if user.is_staff %}<td>{% if t.link %}<a href="{{ t.link }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary">Jira ↗</a>{% endif %}</td>{% endif %}
     </tr>
   {% empty %}
-    <tr><td colspan="{% if selection %}10{% elif user.is_staff %}9{% else %}8{% endif %}" class="text-center text-muted">{% translate "No Aptean tickets." %}</td></tr>
+    <tr><td colspan="{% if selection %}9{% else %}8{% endif %}" class="text-center text-muted">{% translate "No Aptean tickets." %}</td></tr>
   {% endfor %}
   </tbody>
 </table>
