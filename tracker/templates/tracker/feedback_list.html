@@ -33,6 +33,8 @@
       {% for s in statuses %}<option value="{{ s.code }}" {% if filters.status == s.code %}selected{% endif %}>{{ s.label }}</option>{% endfor %}
     </select>
   </div>
+  <div class="col"><input name="q" value="{{ filters.q }}" class="form-control" placeholder="{% translate 'Page, article, text... (3 chars min.)' %}" autocomplete="off"></div>
+  <div class="w-100"></div>
   <div class="col-auto">
     <select name="page" class="form-select" data-autosubmit data-reset-field="tab">
       <option value="">{% translate "All pages" %}</option>
@@ -45,10 +47,10 @@
       {% for t in tabs %}<option value="{{ t }}" {% if filters.tab == t %}selected{% endif %}>{% tab_label t %}</option>{% endfor %}
     </select>
   </div>
-  <div class="col-auto"><input name="q" value="{{ filters.q }}" class="form-control" placeholder="{% translate 'Page, article, text... (3 chars min.)' %}" autocomplete="off"></div>
 </form>
 
-<table class="table table-sm table-hover bg-white align-middle">
+<div class="table-card">
+<table class="table table-hover align-middle mb-0">
   <thead><tr>
     {% translate "Type" as th_type %}{% translate "Page" as th_page %}{% translate "Tab" as th_tab %}
     {% translate "Description" as th_description %}{% translate "Author" as th_author %}{% translate "Status" as th_status %}
@@ -74,13 +76,14 @@
       <td>{{ f.author.username }}</td>
       <td><span class="badge text-bg-{{ f.status_info.color }}">{{ f.status_info.label }}</span></td>
       <td>{{ f.created_at|date:"d/m/Y" }}</td>
-      <td>{% for t in f.vendor_tickets.all %}<span class="badge text-bg-{% if t.status_info %}{{ t.status_info.color }}{% else %}light border{% endif %} me-1" title="{{ t.status_info.label|default:no_status }}">{{ t.label }}</span>{% endfor %}</td>
+      <td>{% for t in f.vendor_tickets.all %}<span class="badge text-bg-{% if t.status_info %}{{ t.status_info.color }}{% else %}light{% endif %} me-1" title="{{ t.status_info.label|default:no_status }}">{{ t.label }}</span>{% endfor %}</td>
     </tr>
   {% empty %}
     <tr><td colspan="9" class="text-center text-muted">{% translate "No tickets." %}</td></tr>
   {% endfor %}
   </tbody>
 </table>
+</div>
 
 {% endblock %}
 {% block scripts %}<script src="{% static 'tracker/list_filters.js' %}"></script><script src="{% static 'tracker/desc_clamp.js' %}"></script>{% endblock %}

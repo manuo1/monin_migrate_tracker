@@ -1,0 +1,302 @@
+/*
+ * Dark theme layered on Bootstrap 5.3 (loaded after vendor/bootstrap.min.css).
+ * `data-bs-theme="dark"` is set on <html> in base.html. This file only overrides variables
+ * and the few components Bootstrap hardcodes (buttons, navbar, form focus).
+ * Self-hosted only: no web font, no CDN (strict CSP).
+ */
+
+:root,
+[data-bs-theme="dark"] {
+  --app-accent: #8b9cff;
+  --app-accent-rgb: 139, 156, 255;
+  --app-accent-strong: #6f82f5;
+  --app-surface: #161b25;
+  --app-surface-raised: #1c2230;
+  --app-border: #273042;
+  --app-muted: #8c97ab;
+
+  --bs-body-font-family: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bs-body-font-size: 0.95rem;
+  --bs-body-bg: #0f131b;
+  --bs-body-bg-rgb: 15, 19, 27;
+  --bs-body-color: #d9deea;
+  --bs-body-color-rgb: 217, 222, 234;
+  --bs-emphasis-color: #f2f4fa;
+  --bs-secondary-color: rgba(217, 222, 234, 0.65);
+  --bs-secondary-bg: var(--app-surface);
+  --bs-secondary-bg-rgb: 22, 27, 37;
+  --bs-tertiary-bg: var(--app-surface-raised);
+  --bs-tertiary-bg-rgb: 28, 34, 48;
+  --bs-border-color: var(--app-border);
+  --bs-border-color-translucent: rgba(139, 156, 255, 0.14);
+  --bs-border-radius: 0.6rem;
+  --bs-border-radius-sm: 0.45rem;
+  --bs-border-radius-lg: 0.8rem;
+  --bs-link-color: var(--app-accent);
+  --bs-link-color-rgb: var(--app-accent-rgb);
+  --bs-link-hover-color: #b4c0ff;
+  --bs-link-hover-color-rgb: 180, 192, 255;
+  --bs-primary: var(--app-accent-strong);
+  --bs-primary-rgb: 111, 130, 245;
+  --bs-focus-ring-color: rgba(var(--app-accent-rgb), 0.28);
+}
+
+body {
+  background: radial-gradient(1200px 500px at 50% -200px, rgba(var(--app-accent-rgb), 0.08), transparent 70%), var(--bs-body-bg);
+  background-attachment: fixed;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 { color: var(--bs-emphasis-color); letter-spacing: -0.01em; }
+
+/* Navbar */
+.app-navbar {
+  background: rgba(15, 19, 27, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--app-border);
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+.app-navbar .navbar-brand { color: var(--bs-emphasis-color); font-weight: 650; letter-spacing: -0.01em; }
+.app-navbar .nav-link { color: var(--app-muted); border-radius: var(--bs-border-radius-sm); padding: 0.4rem 0.75rem; }
+.app-navbar .nav-link:hover { color: var(--bs-emphasis-color); background: rgba(255, 255, 255, 0.05); }
+.app-navbar .navbar-text { color: var(--app-muted); }
+.app-navbar .btn-outline-light {
+  --bs-btn-color: var(--app-muted);
+  --bs-btn-border-color: var(--app-border);
+  --bs-btn-hover-color: var(--bs-emphasis-color);
+  --bs-btn-hover-bg: rgba(255, 255, 255, 0.06);
+  --bs-btn-hover-border-color: #3a4660;
+  --bs-btn-active-color: var(--bs-emphasis-color);
+  --bs-btn-active-bg: rgba(255, 255, 255, 0.1);
+  --bs-btn-active-border-color: #3a4660;
+}
+.app-navbar .btn-light {
+  --bs-btn-color: #0f131b;
+  --bs-btn-bg: var(--app-accent);
+  --bs-btn-border-color: var(--app-accent);
+  --bs-btn-hover-color: #0f131b;
+  --bs-btn-hover-bg: #a3b0ff;
+  --bs-btn-hover-border-color: #a3b0ff;
+  --bs-btn-active-color: #0f131b;
+  --bs-btn-active-bg: #a3b0ff;
+  --bs-btn-active-border-color: #a3b0ff;
+}
+
+/* Buttons: Bootstrap hardcodes #0d6efd on .btn-primary */
+.btn { font-weight: 500; transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
+.btn-primary {
+  --bs-btn-color: #0f131b;
+  --bs-btn-bg: var(--app-accent);
+  --bs-btn-border-color: var(--app-accent);
+  --bs-btn-hover-color: #0f131b;
+  --bs-btn-hover-bg: #a3b0ff;
+  --bs-btn-hover-border-color: #a3b0ff;
+  --bs-btn-active-color: #0f131b;
+  --bs-btn-active-bg: #b4c0ff;
+  --bs-btn-active-border-color: #b4c0ff;
+  --bs-btn-disabled-color: #0f131b;
+  --bs-btn-disabled-bg: var(--app-accent);
+  --bs-btn-disabled-border-color: var(--app-accent);
+  --bs-btn-focus-shadow-rgb: var(--app-accent-rgb);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--app-accent);
+  --bs-btn-border-color: rgba(var(--app-accent-rgb), 0.45);
+  --bs-btn-hover-color: #0f131b;
+  --bs-btn-hover-bg: var(--app-accent);
+  --bs-btn-hover-border-color: var(--app-accent);
+  --bs-btn-active-color: #0f131b;
+  --bs-btn-active-bg: #a3b0ff;
+  --bs-btn-active-border-color: #a3b0ff;
+  --bs-btn-disabled-color: var(--app-accent);
+  --bs-btn-disabled-border-color: rgba(var(--app-accent-rgb), 0.45);
+  --bs-btn-focus-shadow-rgb: var(--app-accent-rgb);
+}
+.btn-outline-secondary {
+  --bs-btn-color: var(--app-muted);
+  --bs-btn-border-color: var(--app-border);
+  --bs-btn-hover-color: var(--bs-emphasis-color);
+  --bs-btn-hover-bg: rgba(255, 255, 255, 0.06);
+  --bs-btn-hover-border-color: #3a4660;
+  --bs-btn-active-color: var(--bs-emphasis-color);
+  --bs-btn-active-bg: rgba(255, 255, 255, 0.1);
+  --bs-btn-active-border-color: #3a4660;
+}
+/* Radio-buttons rendered as .btn-check + label (triage card) */
+.btn-check:checked + .btn-outline-primary,
+.btn-check:active + .btn-outline-primary {
+  color: #0f131b;
+  background-color: var(--app-accent);
+  border-color: var(--app-accent);
+}
+.btn-check:focus-visible + .btn { box-shadow: 0 0 0 0.2rem rgba(var(--app-accent-rgb), 0.3); }
+
+/* Cards */
+.card {
+  --bs-card-bg: var(--app-surface);
+  --bs-card-cap-bg: rgba(255, 255, 255, 0.02);
+  --bs-card-border-color: var(--app-border);
+  --bs-card-border-radius: var(--bs-border-radius-lg);
+  --bs-card-inner-border-radius: calc(var(--bs-border-radius-lg) - 1px);
+  --bs-card-cap-padding-y: 0.65rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+.card-header { font-weight: 600; color: var(--bs-emphasis-color); border-bottom-color: var(--app-border); }
+.card.border-primary, .card.border-success { border-color: rgba(var(--app-accent-rgb), 0.45) !important; }
+.card.border-success { border-color: rgba(25, 135, 84, 0.6) !important; }
+
+/* Forms */
+.form-control, .form-select {
+  --bs-body-bg: #0c1018;
+  background-color: #0c1018;
+  border-color: var(--app-border);
+  color: var(--bs-body-color);
+}
+.form-control::placeholder { color: #66718a; }
+.form-control:focus, .form-select:focus {
+  background-color: #0c1018;
+  border-color: var(--app-accent);
+  box-shadow: 0 0 0 0.2rem rgba(var(--app-accent-rgb), 0.2);
+  color: var(--bs-emphasis-color);
+}
+.form-text, .text-muted, .text-body-secondary { color: var(--app-muted) !important; }
+
+/* Django's form.as_p output has no Bootstrap classes (login page) */
+.auth-card p { margin-bottom: 1rem; }
+.auth-card label { display: block; margin-bottom: 0.35rem; font-size: 0.85rem; color: var(--app-muted); }
+.auth-card input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]) {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  background: #0c1018;
+  color: var(--bs-body-color);
+  border: 1px solid var(--app-border);
+  border-radius: var(--bs-border-radius);
+}
+.auth-card input:not([type="hidden"]):focus {
+  outline: 0;
+  border-color: var(--app-accent);
+  box-shadow: 0 0 0 0.2rem rgba(var(--app-accent-rgb), 0.2);
+}
+.auth-card .errorlist { list-style: none; padding: 0; margin: 0 0 0.75rem; color: #ff8b8b; font-size: 0.85rem; }
+
+/* Alerts: softer, tinted instead of Bootstrap's flat dark variants */
+.alert { border-radius: var(--bs-border-radius); border-width: 1px; }
+
+/* Tables */
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--bs-body-color);
+  --bs-table-hover-bg: rgba(var(--app-accent-rgb), 0.06);
+  --bs-table-hover-color: var(--bs-emphasis-color);
+  --bs-table-border-color: var(--app-border);
+}
+.table > :not(caption) > * > * { padding: 0.75rem 0.85rem; }
+.table-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--bs-border-radius-lg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  overflow-x: auto;
+}
+.table-card .table > tbody > tr:last-child > * { border-bottom-width: 0; }
+.table thead th {
+  background: rgba(255, 255, 255, 0.025);
+  border-bottom: 1px solid var(--app-border);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.table thead th a { color: var(--app-muted) !important; }
+.table thead th a:hover { color: var(--bs-emphasis-color) !important; }
+.table tbody td a:not(.badge):not(.btn) { text-decoration: none; font-weight: 500; }
+.table tbody td a:not(.badge):not(.btn):hover { text-decoration: underline; }
+
+/* Filter bar above the lists */
+form[data-list-filters] {
+  --bs-gutter-x: 0.5rem;
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0.6rem 0.35rem;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--bs-border-radius-lg);
+}
+form[data-list-filters] .col { min-width: 14rem; }
+form[data-list-filters] .form-select { max-width: 22rem; }
+
+/* Page titles */
+.display-6 { font-size: 1.6rem; font-weight: 650 !important; letter-spacing: -0.02em; }
+
+/* Checkboxes */
+.form-check-input { background-color: #0c1018; border-color: #3a4660; }
+.form-check-input:checked { background-color: var(--app-accent); border-color: var(--app-accent); }
+.form-check-input:focus { box-shadow: 0 0 0 0.2rem rgba(var(--app-accent-rgb), 0.25); border-color: var(--app-accent); }
+
+/* Status badges: soft tinted pills instead of flat saturated blocks */
+.badge { font-weight: 500; letter-spacing: 0.01em; padding: 0.38em 0.7em; border-radius: 999px; border: 1px solid transparent; }
+.badge.text-bg-primary   { background-color: rgba(139, 156, 255, 0.15) !important; color: #aab6ff !important; border-color: rgba(139, 156, 255, 0.35); }
+.badge.text-bg-secondary { background-color: rgba(140, 151, 171, 0.15) !important; color: #aab3c5 !important; border-color: rgba(140, 151, 171, 0.3); }
+.badge.text-bg-success   { background-color: rgba(52, 199, 123, 0.15) !important;  color: #5fdb9d !important; border-color: rgba(52, 199, 123, 0.35); }
+.badge.text-bg-info      { background-color: rgba(56, 189, 248, 0.15) !important;  color: #6fd0fb !important; border-color: rgba(56, 189, 248, 0.35); }
+.badge.text-bg-warning   { background-color: rgba(251, 191, 36, 0.15) !important;  color: #fbbf5a !important; border-color: rgba(251, 191, 36, 0.35); }
+.badge.text-bg-danger    { background-color: rgba(248, 113, 113, 0.15) !important; color: #fca5a5 !important; border-color: rgba(248, 113, 113, 0.35); }
+/* "no status" / neutral badge (templates use text-bg-light) */
+.badge.text-bg-light     { background-color: transparent !important; color: var(--app-muted) !important; border: 1px dashed #3a4660; }
+a.badge:hover { filter: brightness(1.25); }
+
+/* Safety net: fixed light utilities left in templates */
+.bg-white, .bg-light { background-color: var(--app-surface-raised) !important; color: var(--bs-body-color); }
+
+/* Dropdowns, modals */
+.dropdown-menu, .modal-content { background: var(--app-surface-raised); border-color: var(--app-border); }
+
+/* Detail pages */
+dl dt { color: var(--app-muted); font-weight: 500; }
+.list-group { --bs-list-group-bg: transparent; --bs-list-group-border-color: var(--app-border); --bs-list-group-color: var(--bs-body-color); }
+.list-group-item.bg-body-tertiary { background-color: rgba(var(--app-accent-rgb), 0.06) !important; }
+.attachment-item img, .attachment-item video { transition: box-shadow 0.15s, transform 0.15s; }
+.attachment-item:hover img, .attachment-item:hover video { box-shadow: 0 0 0 2px var(--app-accent); transform: translateY(-1px); }
+.border-start.border-2 { border-color: rgba(var(--app-accent-rgb), 0.45) !important; }
+
+/* Subtle variants used by JS (dropzone hover) and utilities */
+[data-bs-theme="dark"] {
+  --bs-primary-bg-subtle: rgba(var(--app-accent-rgb), 0.12);
+  --bs-primary-border-subtle: rgba(var(--app-accent-rgb), 0.4);
+  --bs-primary-text-emphasis: #b4c0ff;
+}
+
+/*
+ * Tom Select (vendor/tom-select.bootstrap5.min.css is loaded AFTER this file, from _reference_lists.html,
+ * and hardcodes dark text colors and a blue focus ring): selectors are prefixed to win the cascade.
+ */
+html[data-bs-theme="dark"] .ts-control,
+html[data-bs-theme="dark"] .ts-control input,
+html[data-bs-theme="dark"] .ts-dropdown { color: var(--bs-body-color); }
+html[data-bs-theme="dark"] .ts-control .item { color: var(--bs-emphasis-color); }
+html[data-bs-theme="dark"] .ts-control input::placeholder { color: #66718a; }
+html[data-bs-theme="dark"] .ts-wrapper.form-control { background-color: #0c1018; border-color: var(--app-border); }
+html[data-bs-theme="dark"] .ts-wrapper.form-control:focus-within { border-color: var(--app-accent); box-shadow: 0 0 0 0.2rem rgba(var(--app-accent-rgb), 0.2); }
+html[data-bs-theme="dark"] .ts-wrapper.focus .ts-control { border-color: transparent; box-shadow: none; }
+html[data-bs-theme="dark"] .ts-wrapper .ts-control.bg-warning-subtle { background: rgba(251, 191, 36, 0.12) !important; }
+html[data-bs-theme="dark"] .ts-dropdown {
+  background: var(--app-surface-raised);
+  border: 1px solid var(--app-border);
+  border-radius: var(--bs-border-radius);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+  margin-top: 0.3rem;
+  overflow: hidden;
+}
+html[data-bs-theme="dark"] .ts-dropdown .active { background-color: rgba(var(--app-accent-rgb), 0.16); color: var(--bs-emphasis-color); }
+html[data-bs-theme="dark"] .ts-dropdown .create,
+html[data-bs-theme="dark"] .ts-dropdown .no-results,
+html[data-bs-theme="dark"] .ts-dropdown .optgroup-header { color: var(--app-muted); background: transparent; }
+html[data-bs-theme="dark"] .ts-dropdown [data-selectable] .highlight { background: rgba(251, 191, 36, 0.3); color: inherit; }
+
+/* Scrollbars */
+* { scrollbar-color: #2c374c transparent; }

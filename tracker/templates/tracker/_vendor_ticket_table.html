@@ -2,7 +2,8 @@
 {% translate "Reference" as th_ref %}{% translate "Title" as th_title %}{% translate "Description" as th_description %}
 {% translate "Page" as th_page %}{% translate "Tab" as th_tab %}{% translate "Status at Aptean" as th_status %}
 {% translate "Created on" as th_date %}{% translate "Linked Monin tickets" as th_feedbacks %}
-<table class="table table-sm table-hover bg-white align-middle">
+<div class="table-card">
+<table class="table table-hover align-middle mb-0">
   <thead><tr>
     {% if selection %}<th></th>{% endif %}
     {% include "tracker/_sortable_th.html" with key="ref" title=th_ref %}
@@ -19,7 +20,7 @@
   {% for t in tickets %}
     <tr>
       {% if selection %}
-      <td>{% if t.pk in already %}<span class="badge text-bg-light border">{% translate "already associated" %}</span>{% else %}<input type="checkbox" class="form-check-input assoc-cb" name="tickets" value="{{ t.pk }}">{% endif %}</td>
+      <td>{% if t.pk in already %}<span class="badge text-bg-light">{% translate "already associated" %}</span>{% else %}<input type="checkbox" class="form-check-input assoc-cb" name="tickets" value="{{ t.pk }}">{% endif %}</td>
       {% endif %}
       <td><a href="{% url 'vendor_ticket_detail' t.pk %}">{{ t.label }}</a></td>
       <td style="min-width: 180px">{{ t.title }}</td>
@@ -36,3 +37,4 @@
   {% endfor %}
   </tbody>
 </table>
+</div>

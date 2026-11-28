@@ -5,7 +5,7 @@
 <div class="row justify-content-center">
   <div class="col-md-4">
     <h1 class="h4 mb-3">{% translate "Login" %}</h1>
-    <form method="post" class="card card-body">
+    <form method="post" class="card card-body auth-card">
       {% csrf_token %}
       {{ form.as_p }}
       <input type="hidden" name="next" value="{{ next }}">
