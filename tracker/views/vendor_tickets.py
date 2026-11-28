@@ -11,7 +11,13 @@ from .. import services
 from ..forms import VendorTicketForm
 from ..models import Feedback, Page, Tab, VendorTicket
 from ..references import names_matching_english
-from ..statuses import FEEDBACK_STATUS_BY_CODE, VENDOR_IN_PROGRESS, VENDOR_STATUS_BY_CODE, VENDOR_STATUSES
+from ..statuses import (
+    FEEDBACK_STATUS_BY_CODE,
+    VENDOR_CLOSED,
+    VENDOR_IN_PROGRESS,
+    VENDOR_STATUS_BY_CODE,
+    VENDOR_STATUSES,
+)
 from .common import distinct_page_and_tab_values, staff_required
 
 # Sortable list columns: URL key -> ORM field.
@@ -44,6 +50,12 @@ def filtered_vendor_tickets(request):
         tickets = tickets.filter(status="")
     elif status in VENDOR_STATUS_BY_CODE:
         tickets = tickets.filter(status=status)
+
+    # Closed tickets are hidden by default; an explicit status filter wins over the checkbox.
+    # The form always sends hide_closed (hidden "0" then checkbox "1"): absent means first visit = hidden.
+    hide_closed = request.GET.get("hide_closed", "1") == "1"
+    if hide_closed and not status:
+        tickets = tickets.exclude(status=VENDOR_CLOSED)
 
     linked = request.GET.get("linked", "")
     if linked == "no":
@@ -87,7 +99,14 @@ def filtered_vendor_tickets(request):
     return {
         "tickets": list(tickets),
         "statuses": VENDOR_STATUSES,
-        "filters": {"status": status, "linked": linked, "q": q, "page": page, "tab": tab},
+        "filters": {
+            "status": status,
+            "linked": linked,
+            "q": q,
+            "page": page,
+            "tab": tab,
+            "hide_closed": hide_closed,
+        },
         "pages": pages,
         "tabs": tabs,
         "sort": sort,

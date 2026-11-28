@@ -134,7 +134,7 @@ def test_sort_by_status_follows_the_workflow_order_not_the_alphabet(staff, clien
     closed = VendorTicketFactory(status=VENDOR_CLOSED)
     none = VendorTicketFactory(status="")
     url = reverse("vendor_ticket_list")
-    assert refs(client.get(url, {"sort": "status", "order": "asc"})) == [
+    assert refs(client.get(url, {"sort": "status", "order": "asc", "hide_closed": "0"})) == [
         in_progress.ref,
         closed.ref,
         blocked.ref,

@@ -717,3 +717,6 @@ msgstr "Un motif de clôture clôt le ticket."
 #, python-format
 msgid "Maximum size: %(size)s MB for all files sent together."
 msgstr "Taille maximale : %(size)s Mo pour l'ensemble des fichiers envoyés en une fois."
+
+msgid "Hide closed tickets"
+msgstr "Masquer les tickets clos"

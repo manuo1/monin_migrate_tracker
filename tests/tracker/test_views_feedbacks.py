@@ -120,9 +120,9 @@ def test_sort_by_status_follows_the_workflow_order_not_the_alphabet(staff, clien
     closed = FeedbackFactory(status=CLOSED)
     sent = FeedbackFactory(status=SENT_TO_VENDOR)
     new = FeedbackFactory(status=NEW)
-    response = client.get(reverse("feedback_list"), {"sort": "status", "order": "asc"})
+    response = client.get(reverse("feedback_list"), {"sort": "status", "order": "asc", "hide_closed": "0"})
     assert ids(response) == [new.pk, sent.pk, closed.pk]
-    response = client.get(reverse("feedback_list"), {"sort": "status", "order": "desc"})
+    response = client.get(reverse("feedback_list"), {"sort": "status", "order": "desc", "hide_closed": "0"})
     assert ids(response) == [closed.pk, sent.pk, new.pk]
 
 

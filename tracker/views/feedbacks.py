@@ -63,6 +63,12 @@ def feedback_list(request):
     if status in FEEDBACK_STATUS_BY_CODE:
         feedbacks = feedbacks.filter(status=status)
 
+    # Closed tickets (final statuses) are hidden by default; an explicit status filter wins over the checkbox.
+    # The form always sends hide_closed (hidden "0" then checkbox "1"): absent means first visit = hidden.
+    hide_closed = request.GET.get("hide_closed", "1") == "1"
+    if hide_closed and not status:
+        feedbacks = feedbacks.exclude(status__in=[s.code for s in FEEDBACK_STATUSES if s.is_final])
+
     page = request.GET.get("page", "")
     if page:
         feedbacks = feedbacks.filter(page=page)
@@ -100,7 +106,15 @@ def feedback_list(request):
             "feedbacks": list(feedbacks),
             "statuses": FEEDBACK_STATUSES,
             "types": FeedbackType.choices,
-            "filters": {"author": author, "type": type_, "status": status, "q": q, "page": page, "tab": tab},
+            "filters": {
+                "author": author,
+                "type": type_,
+                "status": status,
+                "q": q,
+                "page": page,
+                "tab": tab,
+                "hide_closed": hide_closed,
+            },
             "pages": pages,
             "tabs": tabs,
             "authors": get_user_model().objects.filter(feedbacks__isnull=False).distinct().order_by("username"),

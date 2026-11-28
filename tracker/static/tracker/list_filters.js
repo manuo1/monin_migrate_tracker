@@ -1,10 +1,10 @@
-// Filter bar of the list pages: selects submit on change, the search box submits after a short pause
+// Filter bar of the list pages: selects and checkboxes submit on change, the search box submits after a short pause
 // (3 characters minimum, or empty to clear) and gets its focus back after the reload.
 (function () {
   const form = document.querySelector("form[data-list-filters]");
   if (!form) return;
 
-  form.querySelectorAll("select[data-autosubmit]").forEach(function (select) {
+  form.querySelectorAll("[data-autosubmit]").forEach(function (select) {
     select.addEventListener("change", function () {
       const resetName = select.dataset.resetField;
       if (resetName && form.elements[resetName]) form.elements[resetName].value = "";

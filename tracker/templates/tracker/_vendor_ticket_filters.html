@@ -30,4 +30,11 @@
       {% for t in tabs %}<option value="{{ t }}" {% if filters.tab == t %}selected{% endif %}>{% tab_label t %}</option>{% endfor %}
     </select>
   </div>
+  <div class="col-auto d-flex align-items-center">
+    <input type="hidden" name="hide_closed" value="0">
+    <div class="form-check m-0">
+      <input class="form-check-input" type="checkbox" name="hide_closed" value="1" id="hide-closed" data-autosubmit{% if filters.hide_closed %} checked{% endif %}>
+      <label class="form-check-label" for="hide-closed">{% translate "Hide closed tickets" %}</label>
+    </div>
+  </div>
 </form>
