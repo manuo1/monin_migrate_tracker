@@ -132,7 +132,7 @@
       <input type="file" name="files" multiple class="form-control form-control-sm">
       <button class="btn btn-sm btn-primary">{% translate "Add" %}</button>
     </div>
-    <div class="small text-muted mt-2">{% translate "Choose files, drag them onto this frame or paste a screenshot with Ctrl+V: files are added immediately." %}</div>
+    <div class="small text-muted mt-2">{% translate "Choose files, drag them onto this frame or paste a screenshot with Ctrl+V: files are added immediately." %} {% blocktranslate with size=attachment_max_mb %}Maximum size: {{ size }} MB for all files sent together.{% endblocktranslate %}</div>
     <div id="attachment-staged" class="small mt-1"></div>
   </form>
   {% endif %}

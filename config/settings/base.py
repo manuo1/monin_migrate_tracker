@@ -55,6 +55,7 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "tracker.context_processors.reference_lists",
+                "tracker.context_processors.upload_limits",
             ],
         },
     },
@@ -102,6 +103,10 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 _media_root = Path(env("MEDIA_ROOT", default="media"))
 MEDIA_ROOT = _media_root if _media_root.is_absolute() else BASE_DIR / _media_root
 MEDIA_URL = "media/"
+
+# Size limit shown next to the attachment fields. It is only an indication: the limit itself is enforced by the
+# reverse proxy (nginx `client_max_body_size`, which applies to the whole request, i.e. all files sent together).
+ATTACHMENT_MAX_MB = env.int("ATTACHMENT_MAX_MB", default=50)
 
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},

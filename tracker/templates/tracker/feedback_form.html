@@ -43,7 +43,7 @@
           {% endif %}
           <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
           {{ field }}
-          <div class="small text-muted mt-1">{% translate "Drag files onto the form or paste a screenshot with Ctrl+V." %}</div>
+          <div class="small text-muted mt-1">{% translate "Drag files onto the form or paste a screenshot with Ctrl+V." %} {% blocktranslate with size=attachment_max_mb %}Maximum size: {{ size }} MB for all files sent together.{% endblocktranslate %}</div>
           <div id="attachment-staged" class="small mt-1"></div>
           {% for e in field.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
         </div>

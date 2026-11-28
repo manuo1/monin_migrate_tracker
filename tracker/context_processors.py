@@ -1,7 +1,13 @@
+from django.conf import settings
 from django.utils.functional import SimpleLazyObject
 
 from .models import Page, Tab
 from .references import reference_entries, reference_labels
+
+
+def upload_limits(request):
+    """Attachment size limit (in MB) displayed next to the upload fields."""
+    return {"attachment_max_mb": settings.ATTACHMENT_MAX_MB}
 
 
 def reference_lists(request):
