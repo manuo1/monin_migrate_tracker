@@ -216,6 +216,22 @@ def test_triage_lists_only_linked_tickets_and_holds_the_associate_button(client)
     assert content.count(reverse("vendor_ticket_associate", args=[feedback.pk])) == 1
 
 
+def test_create_vendor_ticket_button_is_next_to_associate_in_the_triage_card(client):
+    feedback = FeedbackFactory()
+    client.force_login(StaffFactory())
+    create_url = f"{reverse('vendor_ticket_create')}?feedback={feedback.pk}"
+
+    content = client.get(reverse("feedback_detail", args=[feedback.pk])).content.decode()
+
+    triage = content[content.index(_url(feedback)) :]
+    triage = triage[: triage.index("</form>")]
+    assert create_url in triage
+    assert content.count(create_url) == 1
+
+    client.force_login(feedback.author)
+    assert create_url not in client.get(reverse("feedback_detail", args=[feedback.pk])).content.decode()
+
+
 def test_status_and_closure_reason_are_radio_buttons_with_one_checked(client):
     feedback = FeedbackFactory(status=CLOSED, closure_reason="rejected")
     client.force_login(StaffFactory())
