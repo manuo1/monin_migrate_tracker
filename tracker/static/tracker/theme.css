@@ -271,6 +271,9 @@ dl dt { color: var(--app-muted); font-weight: 500; }
 .border-start.border-2 { border-color: rgba(var(--app-accent-rgb), 0.45) !important; }
 .border-start.border-2.border-primary { border-color: var(--app-accent) !important; }
 
+/* Long side lists ("My tickets" on the creation form): scroll inside the card instead of lengthening the page */
+.scroll-list { max-height: 75vh; overflow-y: auto; padding-right: 0.25rem; }
+
 /* Subtle variants used by JS (dropzone hover) and utilities */
 [data-bs-theme="dark"] {
   --bs-primary-bg-subtle: rgba(var(--app-accent-rgb), 0.12);

@@ -67,7 +67,7 @@
     <div class="card"><div class="card-body small">
       <strong>{% translate "My tickets" %}</strong>
       {% if not my_feedbacks %}<div class="text-muted mt-1">{% translate "No tickets yet." %}</div>{% endif %}
-      <ul class="list-unstyled mb-0 mt-2">
+      <ul class="list-unstyled mb-0 mt-2 scroll-list">
         {% for f in my_feedbacks %}
         <li class="mb-2 pb-2 border-bottom">
           <div class="d-flex justify-content-between align-items-start gap-2">
