@@ -65,8 +65,8 @@ msgid "Tab"
 msgstr "Onglet"
 
 #: .\tracker\forms.py:59
-msgid "Article ID"
-msgstr "ID de l'article"
+msgid "Article - Number and version"
+msgstr "Article - Numéro et version"
 
 #: .\tracker\forms.py:60 .\tracker\forms.py:162
 msgid "Description"
@@ -80,10 +80,6 @@ msgid ""
 msgstr ""
 "Un ticket identique (même page, onglet et description) existe déjà : "
 "#%(pk)s. Modifiez l'un de ces trois champs pour créer un nouveau ticket."
-
-#: .\tracker\forms.py:103
-msgid "Tested article"
-msgstr "Article testé"
 
 #: .\tracker\forms.py:121
 msgid "Status"

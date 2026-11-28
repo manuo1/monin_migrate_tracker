@@ -44,6 +44,12 @@ def test_form_is_displayed_to_any_logged_in_user(user, client):
     assert response.context["form"].initial["type"] == FeedbackType.BUG
 
 
+def test_article_field_label_everywhere(user, client):
+    feedback = FeedbackFactory(author=user)
+    assert "Article - Numéro et version" in client.get(reverse("feedback_create")).content.decode()
+    assert "Article - Numéro et version" in client.get(reverse("feedback_detail", args=[feedback.pk])).content.decode()
+
+
 def test_type_choices_have_no_empty_option(user, client):
     choices = client.get(reverse("feedback_create")).context["form"].fields["type"].choices
     assert [value for value, _ in choices] == FeedbackType.values

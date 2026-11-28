@@ -44,6 +44,11 @@ def test_type_is_shown_with_its_english_label():
     assert texts == ['Type modified: "Bug" → "Suggestion"']
 
 
+def test_article_field_is_named_article_number_and_version():
+    texts = history.diff_texts(feedback_like(article_id=""), feedback_like(article_id="A12 v3"))
+    assert texts == ['Article - Number and version modified: "(empty)" → "A12 v3"']
+
+
 def test_one_text_per_changed_field_in_declaration_order():
     texts = history.diff_texts(feedback_like(), feedback_like(page="Clients", description="Other"))
     assert texts == ['Page modified: "Articles" → "Clients"', 'Description modified: "Text" → "Other"']

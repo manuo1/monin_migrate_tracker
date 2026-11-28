@@ -68,8 +68,8 @@ msgid "Tab"
 msgstr "Tab"
 
 #: .\tracker\forms.py:59
-msgid "Article ID"
-msgstr "Article ID"
+msgid "Article - Number and version"
+msgstr "Article - Number and version"
 
 #: .\tracker\forms.py:60 .\tracker\forms.py:162
 msgid "Description"
@@ -85,10 +85,6 @@ msgstr ""
 "#%(pk)s. Change one of these three fields to create a new ticket."
 
 #: .\tracker\forms.py:103
-msgid "Tested article"
-msgstr "Tested article"
-
-#: .\tracker\forms.py:121
 msgid "Status"
 msgstr "Status"
 

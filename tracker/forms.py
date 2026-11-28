@@ -68,7 +68,7 @@ class FeedbackForm(FrenchReferenceNames, forms.ModelForm):
             "type": _("Type"),
             "page": _("Page"),
             "tab": _("Tab"),
-            "article_id": _("Article ID"),
+            "article_id": _("Article - Number and version"),
             "description": _("Description"),
         }
         widgets = {
@@ -112,7 +112,12 @@ class FeedbackStaffForm(FrenchReferenceNames, forms.ModelForm):
     class Meta:
         model = Feedback
         fields = ["type", "page", "tab", "article_id"]
-        labels = {"type": _("Type"), "page": _("Page"), "tab": _("Tab"), "article_id": _("Tested article")}
+        labels = {
+            "type": _("Type"),
+            "page": _("Page"),
+            "tab": _("Tab"),
+            "article_id": _("Article - Number and version"),
+        }
         widgets = {
             "type": forms.Select(attrs={"class": "form-select form-select-sm"}),
             "page": forms.TextInput(attrs={"class": SMALL, "autocomplete": "off", "list": PAGES_LIST, **SPELLCHECK}),

@@ -34,7 +34,7 @@
     <dt class="col-sm-3">{% translate "Type" %}</dt><dd class="col-sm-9">{{ feedback.get_type_display }}</dd>
     <dt class="col-sm-3">{% translate "Page" %}</dt><dd class="col-sm-9">{% page_label feedback.page %}</dd>
     <dt class="col-sm-3">{% translate "Tab" %}</dt><dd class="col-sm-9">{% tab_label feedback.tab as tab %}{{ tab|default:"—" }}</dd>
-    <dt class="col-sm-3">{% translate "Tested article" %}</dt><dd class="col-sm-9">{{ feedback.article_id|default:"—" }}</dd>
+    <dt class="col-sm-3">{% translate "Article - Number and version" %}</dt><dd class="col-sm-9">{{ feedback.article_id|default:"—" }}</dd>
     <dt class="col-sm-3">{% translate "Author" %}</dt><dd class="col-sm-9">{{ feedback.author.username }}</dd>
     <dt class="col-sm-3">{% translate "Submitted on" %}</dt><dd class="col-sm-9">{{ feedback.created_at|date:"d/m/Y H:i" }}</dd>
     <dt class="col-sm-3">{% translate "Aptean tickets" %}</dt>

@@ -58,7 +58,7 @@ TRACKED_FIELDS = {
     "type": "Type",
     "page": "Page",
     "tab": "Tab",
-    "article_id": "Tested article",
+    "article_id": "Article - Number and version",
     "description": "Description",
 }
 
