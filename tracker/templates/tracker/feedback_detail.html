@@ -7,6 +7,7 @@
 <a href="{% url 'feedback_create' %}?copy={{ feedback.pk }}" class="btn btn-sm btn-outline-secondary mb-3 ms-2">{% translate "Copy this ticket" %}</a>
 {% if user.is_staff %}<a href="{% url 'feedback_edit' feedback.pk %}" class="btn btn-sm btn-outline-primary mb-3 ms-2">{% translate "Edit" %}</a>{% endif %}
 
+<div class="display-6 fw-bold mb-2">{% translate "Monin tickets" %}</div>
 <div class="d-flex align-items-center gap-3 mb-3">
   <h1 class="h3 m-0">{% blocktranslate with pk=feedback.pk %}Ticket #{{ pk }}{% endblocktranslate %}</h1>
   <span class="badge text-bg-{{ feedback.status_info.color }} fs-6">{{ feedback.status_info.label }}</span>
