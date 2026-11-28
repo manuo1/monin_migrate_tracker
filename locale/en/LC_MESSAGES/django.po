@@ -711,3 +711,9 @@ msgstr "No ref. (#%(pk)s)"
 
 msgid "Unlink (applied on save)"
 msgstr "Unlink (applied on save)"
+
+msgid "Not closed"
+msgstr "Not closed"
+
+msgid "A closure reason closes the ticket."
+msgstr "A closure reason closes the ticket."

@@ -20,6 +20,9 @@ ACTIVE RULES
         Test OK -> "test passed", closure reason "fixed" (comment optional).
         Test KO -> "test failed" (comment mandatory: say what is wrong).
       Moving a feedback to "retest (user)" stays manual (triage).
+  T3  Closure reason: while triaging, choosing a closure reason closes the feedback (status "closed"), unless its
+      status is already final ("test passed" + "fixed" comes from T2 and is kept). Applied by the triage form, so
+      the "closed" status is not offered as a button: it is reached through a closure reason.
 
 Everything else is free: a manual status change is not validated and nothing else is automatic.
 (The "reproduced" flag was removed: a reproduced problem is deduced from a linked vendor ticket; a problem that is not
@@ -40,7 +43,7 @@ from enum import StrEnum
 from typing import Protocol
 
 from .choices import ClosureReason
-from .statuses import NEW, RETEST_USER, SENT_TO_VENDOR, TEST_FAILED, TEST_PASSED
+from .statuses import CLOSED, FEEDBACK_STATUS_BY_CODE, NEW, RETEST_USER, SENT_TO_VENDOR, TEST_FAILED, TEST_PASSED
 
 
 class _Feedback(Protocol):
@@ -96,3 +99,14 @@ def retest_outcome(answer: str) -> tuple[str, str]:
 def comment_required(answer: str) -> bool:
     """T2. A failed test must be explained."""
     return answer == RetestAnswer.KO
+
+
+def status_with_closure_reason(status: str, closure_reason: str) -> str:
+    """T3. Status to store when staff picks `status` with `closure_reason`: "closed" if a reason is given.
+
+    A status that is already final is kept ("test passed" + "fixed" is a retest outcome, see T2).
+    """
+    info = FEEDBACK_STATUS_BY_CODE.get(status)
+    if closure_reason and not (info and info.is_final):
+        return CLOSED
+    return status

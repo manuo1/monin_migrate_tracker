@@ -2,10 +2,11 @@ from django import forms
 from django.conf import settings
 from django.utils.translation import gettext_lazy as _
 
+from . import rules
 from .choices import ClosureReason, FeedbackType
 from .models import Comment, Feedback, Page, Tab, VendorTicket
 from .references import french_name
-from .statuses import FEEDBACK_STATUS_CHOICES
+from .statuses import FEEDBACK_STATUS_CHOICES, FEEDBACK_STATUSES
 
 # Enables the browser spell checker (French) on free-text fields.
 SPELLCHECK = {"spellcheck": "true", "lang": "fr"}
@@ -139,7 +140,7 @@ class TriageForm(forms.Form):
         widget=forms.SelectMultiple(attrs={"class": "form-select form-select-sm", "size": 5}),
     )
     closure_reason = forms.ChoiceField(
-        choices=[("", "---")] + ClosureReason.choices,
+        choices=[("", _("Not closed"))] + ClosureReason.choices,
         required=False,
         label=_("Closure reason"),
         widget=forms.RadioSelect,
@@ -151,6 +152,19 @@ class TriageForm(forms.Form):
     )
     # Optimistic locking: fingerprint of the feedback when the form was displayed (see services.triage_state).
     state = forms.CharField(widget=forms.HiddenInput)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Read by static/tracker/triage_closure.js (same rule as T3, which the server enforces in `clean`).
+        self.final_statuses = " ".join(s.code for s in FEEDBACK_STATUSES if s.is_final)
+
+    def clean(self):
+        """Rule T3: a closure reason closes the feedback (unless its status is already final)."""
+        cleaned = super().clean()
+        status = cleaned.get("status")
+        if status:
+            cleaned["status"] = rules.status_with_closure_reason(status, cleaned.get("closure_reason") or "")
+        return cleaned
 
 
 class VendorTicketForm(FrenchReferenceNames, forms.ModelForm):

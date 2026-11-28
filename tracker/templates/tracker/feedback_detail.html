@@ -45,7 +45,7 @@
 </div>
 
 {% if user.is_staff %}
-<form method="post" action="{% url 'feedback_triage' feedback.pk %}" class="card card-body border-primary mb-3">
+<form method="post" action="{% url 'feedback_triage' feedback.pk %}" class="card card-body border-primary mb-3" data-final-statuses="{{ triage_form.final_statuses }}">
   {% csrf_token %}
   <strong class="mb-2">{% translate "Triage" %}</strong>
   {{ triage_form.non_field_errors }}
@@ -72,10 +72,15 @@
     <div class="form-label small mb-1">{{ field.label }}</div>
     <div class="d-flex flex-wrap gap-1">
       {% for radio in field %}
+      {% if radio.data.value == "closed" %}
+      <input type="radio" class="d-none" data-closed-status name="{{ field.html_name }}" id="{{ radio.id_for_label }}" value="{{ radio.data.value }}" autocomplete="off"{% if radio.data.selected %} checked{% endif %}>
+      {% else %}
       <input type="radio" class="btn-check" name="{{ field.html_name }}" id="{{ radio.id_for_label }}" value="{{ radio.data.value }}" autocomplete="off"{% if radio.data.selected %} checked{% endif %}>
       <label class="btn btn-sm btn-outline-primary" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+      {% endif %}
       {% endfor %}
     </div>
+    {% if field.name == "closure_reason" %}<div class="form-text">{% translate "A closure reason closes the ticket." %}</div>{% endif %}
     {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
   </div>
   {% else %}
@@ -176,4 +181,5 @@
 <script src="{% static 'tracker/dropzone.js' %}"></script>
 <script src="{% static 'tracker/attachment_viewer.js' %}"></script>
 <script src="{% static 'tracker/triage_links.js' %}"></script>
+<script src="{% static 'tracker/triage_closure.js' %}"></script>
 {% endblock %}

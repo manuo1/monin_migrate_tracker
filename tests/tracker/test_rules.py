@@ -5,6 +5,7 @@ import pytest
 from tracker import rules
 from tracker.choices import ClosureReason
 from tracker.statuses import (
+    CLOSED,
     FEEDBACK_STATUSES,
     NEW,
     RETEST_USER,
@@ -76,3 +77,22 @@ def test_t2_unknown_answer_is_rejected(answer):
 def test_t2_a_comment_is_required_only_for_a_ko():
     assert rules.comment_required("ko") is True
     assert rules.comment_required("ok") is False
+
+
+# --- T3: a closure reason closes the feedback ---
+
+
+@pytest.mark.parametrize("status", [s.code for s in FEEDBACK_STATUSES if not s.is_final])
+def test_t3_a_closure_reason_closes_a_feedback_that_is_not_final(status):
+    assert rules.status_with_closure_reason(status, ClosureReason.REJECTED) == CLOSED
+
+
+@pytest.mark.parametrize("status", [TEST_PASSED, CLOSED])
+def test_t3_a_final_status_is_kept_with_a_closure_reason(status):
+    # "test passed" + "fixed" is the outcome of a retest answer (T2): it must stay as it is.
+    assert rules.status_with_closure_reason(status, ClosureReason.FIXED) == status
+
+
+@pytest.mark.parametrize("status", ALL_CODES)
+def test_t3_without_a_closure_reason_the_status_is_unchanged(status):
+    assert rules.status_with_closure_reason(status, "") == status

@@ -43,8 +43,7 @@ def test_staff_triages_a_feedback_then_closes_it(page, live_server, staff, login
     assert not feedback.vendor_tickets.exists()
     assert feedback.comments.get().author == staff
 
-    # Closing with a reason.
-    triage.locator(f"input[name='status'][value='{CLOSED}'] + label").click()
+    # Closing: a closure reason closes the ticket (the "closed" status has no button).
     triage.locator("input[name='closure_reason'][value='fixed'] + label").click()
     triage.locator("#id_explanation").fill("Corrigé dans la nouvelle version")
     triage.get_by_role("button", name="Enregistrer").click()

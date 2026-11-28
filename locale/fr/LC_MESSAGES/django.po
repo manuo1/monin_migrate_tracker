@@ -711,3 +711,9 @@ msgstr "Sans réf. (#%(pk)s)"
 
 msgid "Unlink (applied on save)"
 msgstr "Dissocier (appliqué à l'enregistrement)"
+
+msgid "Not closed"
+msgstr "Non clos"
+
+msgid "A closure reason closes the ticket."
+msgstr "Un motif de clôture clôt le ticket."

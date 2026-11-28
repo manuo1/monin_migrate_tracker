@@ -102,6 +102,40 @@ def test_unchanged_status_adds_no_status_row(client):
     assert not feedback.comments.exists()
 
 
+# --- Rule T3: a closure reason closes the ticket ---
+
+
+def test_a_closure_reason_closes_a_ticket_whatever_the_posted_status(client):
+    feedback = FeedbackFactory(status=IN_ANALYSIS)
+    client.force_login(StaffFactory())
+
+    client.post(_url(feedback), _data(feedback, status=IN_ANALYSIS, closure_reason="rejected"))
+
+    feedback.refresh_from_db()
+    assert (feedback.status, feedback.closure_reason) == (CLOSED, "rejected")
+
+
+def test_a_closure_reason_keeps_a_final_status(client):
+    feedback = FeedbackFactory(status="test_passed", closure_reason="fixed")
+    client.force_login(StaffFactory())
+
+    client.post(_url(feedback), _data(feedback, explanation="Merci"))
+
+    feedback.refresh_from_db()
+    assert (feedback.status, feedback.closure_reason) == ("test_passed", "fixed")
+
+
+def test_the_closed_status_has_no_button_but_stays_posted_for_a_closed_ticket(client):
+    feedback = FeedbackFactory(status=CLOSED, closure_reason="fixed")
+    client.force_login(StaffFactory())
+
+    content = client.get(reverse("feedback_detail", args=[feedback.pk])).content.decode()
+
+    assert content.count('class="btn btn-sm btn-outline-primary" for="id_status_') == len(FEEDBACK_STATUSES) - 1
+    assert f'data-closed-status name="status" id="id_status_{len(FEEDBACK_STATUSES) - 1}" value="{CLOSED}"' in content
+    assert f'value="{CLOSED}" autocomplete="off" checked' in content
+
+
 def test_any_status_can_be_chosen_without_validation(client):
     feedback = FeedbackFactory()
     client.force_login(StaffFactory())
