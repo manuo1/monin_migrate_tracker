@@ -34,6 +34,17 @@
   </div>
 
   <div class="col-lg-4">
+    {% if user.is_staff %}
+    <div class="card mb-3"><div class="card-body">
+      <div class="form-label small mb-2">{% translate "Status at Aptean" %}</div>
+      <form method="post" action="{% url 'vendor_ticket_set_status' ticket.pk %}" class="d-flex flex-wrap gap-1">
+        {% csrf_token %}
+        {% for s in statuses %}
+        <button name="status" value="{{ s.code }}" class="btn btn-sm {% if ticket.status == s.code %}btn-primary{% else %}btn-outline-secondary{% endif %}"{% if ticket.status == s.code %} aria-pressed="true"{% endif %}>{{ s.label }}</button>
+        {% endfor %}
+      </form>
+    </div></div>
+    {% endif %}
     <div class="card mb-3"><div class="card-body small">
       <strong>{% translate "Linked Monin tickets:" %}</strong>
       {% if not feedbacks %}<span class="text-muted">{% translate "no linked ticket" %}</span>{% endif %}

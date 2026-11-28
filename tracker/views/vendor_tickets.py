@@ -6,6 +6,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _
+from django.views.decorators.http import require_POST
 
 from .. import services
 from ..forms import VendorTicketForm
@@ -132,9 +133,28 @@ def vendor_ticket_detail(request, pk):
             "ticket": ticket,
             "feedbacks": ticket.feedbacks.select_related("author"),
             "events": ticket.events.select_related("author").order_by("-date", "-pk"),
+            "statuses": VENDOR_STATUSES,
             "back_url": request.session.get("vendor_ticket_list_url") or reverse("vendor_ticket_list"),
         },
     )
+
+
+@staff_required
+@require_POST
+def vendor_ticket_set_status(request, pk):
+    """Staff changes the status of a vendor ticket from its detail page (one click, traced like an edit)."""
+    ticket = get_object_or_404(VendorTicket, pk=pk)
+    status = request.POST.get("status", "")
+    if status not in VENDOR_STATUS_BY_CODE:
+        messages.error(request, _("Unknown status."))
+    elif status == ticket.status:
+        messages.info(request, _("No changes."))
+    else:
+        before = VendorTicket.objects.get(pk=pk)  # the save mutates `ticket`: keep an untouched copy to diff against
+        ticket.status = status
+        services.save_vendor_ticket(before, ticket, request.user)
+        messages.success(request, _("Status updated: %(status)s.") % {"status": VENDOR_STATUS_BY_CODE[status].label})
+    return redirect("vendor_ticket_detail", pk=pk)
 
 
 @staff_required

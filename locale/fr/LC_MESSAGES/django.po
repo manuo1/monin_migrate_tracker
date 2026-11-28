@@ -720,3 +720,10 @@ msgstr "Taille maximale : %(size)s Mo pour l'ensemble des fichiers envoyés en u
 
 msgid "Hide closed tickets"
 msgstr "Masquer les tickets clos"
+
+msgid "Unknown status."
+msgstr "Statut inconnu."
+
+#, python-format
+msgid "Status updated: %(status)s."
+msgstr "Statut modifié : %(status)s."

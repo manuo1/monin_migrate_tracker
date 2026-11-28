@@ -15,6 +15,7 @@ urlpatterns = [
     path("vendor-tickets/new/", vendor_tickets.vendor_ticket_create, name="vendor_ticket_create"),
     path("vendor-tickets/<int:pk>/", vendor_tickets.vendor_ticket_detail, name="vendor_ticket_detail"),
     path("vendor-tickets/<int:pk>/edit/", vendor_tickets.vendor_ticket_edit, name="vendor_ticket_edit"),
+    path("vendor-tickets/<int:pk>/status/", vendor_tickets.vendor_ticket_set_status, name="vendor_ticket_set_status"),
     path("attachments/<int:pk>/", attachments.attachment_file, name="attachment_file"),
     path("feedbacks/<int:pk>/attachments/", attachments.add_attachments, name="add_attachments"),
     path(
