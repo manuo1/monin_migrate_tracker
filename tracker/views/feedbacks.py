@@ -12,7 +12,7 @@ from ..choices import FeedbackType
 from ..forms import CommentForm, FeedbackForm, FeedbackStaffForm, TriageForm
 from ..models import Feedback, Page, Tab
 from ..references import names_matching_english
-from ..statuses import FEEDBACK_STATUS_BY_CODE, FEEDBACK_STATUSES
+from ..statuses import FEEDBACK_STATUS_BY_CODE, FEEDBACK_STATUSES, NEW
 from ..timeline import build_timeline
 from .common import can_add_attachments, distinct_page_and_tab_values, staff_required
 
@@ -69,6 +69,11 @@ def feedback_list(request):
     if hide_closed and not status:
         feedbacks = feedbacks.exclude(status__in=[s.code for s in FEEDBACK_STATUSES if s.is_final])
 
+    # Shortcut for the daily triage: untouched bugs. Combines with the other filters.
+    new_bugs = request.GET.get("new_bugs") == "1"
+    if new_bugs:
+        feedbacks = feedbacks.filter(status=NEW, type=FeedbackType.BUG)
+
     page = request.GET.get("page", "")
     if page:
         feedbacks = feedbacks.filter(page=page)
@@ -114,6 +119,7 @@ def feedback_list(request):
                 "page": page,
                 "tab": tab,
                 "hide_closed": hide_closed,
+                "new_bugs": new_bugs,
             },
             "pages": pages,
             "tabs": tabs,
